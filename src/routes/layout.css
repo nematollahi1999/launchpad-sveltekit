@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+
+/* 2. Global "Notion" Aesthetic Base Styles */
+@layer base {
+  html {
+    /* Notion's primary text color is #37352f, not pure black */
+    color: #37352f;
+    background-color: #ffffff;
+    
+    /* Ensure the font is clean and modern */
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    
+    /* Better text rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Make sure inputs and textareas use the same font */
+  input, textarea, button, select {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  /* Smooth out focus states across the app */
+  :focus {
+    outline: none;
+  }
+
+  /* Notion-style selection color (optional) */
+  ::selection {
+    background: rgba(35, 131, 226, 0.28);
+  }
+
+  /* Clean up scrollbars for a professional look */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #e1e1e0;
+    border-radius: 20px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #d3d3d2;
+  }
+}
+
+/* 3. Custom Utility Classes */
+@layer components {
+  .notion-input {
+    @apply w-full bg-transparent border-none p-0 focus:ring-0 placeholder-slate-300 transition-all;
+  }
+}
